@@ -41,6 +41,7 @@ Deployment under Windows
 ------------------------
 
 After the generated Makefile's _install_ target has ran, the only files missing are the DLLs for the C runtime as stated in the [Qt deployment guide](http://doc.qt.io/qt-5/windows-deployment.html).
+In order to deploy the application on Windows one must copy these files to the target machine.
 
 License
 -------------
