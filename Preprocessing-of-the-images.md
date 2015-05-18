@@ -1,12 +1,12 @@
 Outline
 -------
 
-The input of the used face recognition algorithm is a grayscale image which only contains the face.
+The input of the used face recognition algorithms is a grayscale image which only contains the face.
 In order to produce conforming images, the input from the webcam must be preprocessed.<br>
 Carrying out these operations are the responsibility of the `FacePreprocessor` class.
 
 An instance of the `FacePreprocessor` class is intended to process only one image, so a new instance must be created for each video frame.
-Since the class uses multiple `CascadeClassifier`s it is best to create these instances using the `FacePreprocessorFactory` factory class.
+Since the class uses multiple `CascadeClassifier`s it is best to create these instances using the `FacePreprocessorFactory` [factory class](https://en.wikipedia.org/wiki/Factory_%28object-oriented_programming%29).
 
 The preprocessing is inspired by the manual process described in the [Gender Classification with OpenCV](http://docs.opencv.org/modules/contrib/doc/facerec/tutorial/facerec_gender_classification.html) tutorial.
 
@@ -37,10 +37,10 @@ The face detection algorithm is quite robust, it can even detect barely visible 
 The exact position and size of the rectangle around the face, can differ significantly even between very similar images.
 This phenomenon may cause problems during the face recognition phase—some algorithms tolerate this better than others.
 
-The face rotation described earlier depends on finding the correct position of the eyes.
+The face rotation described earlier, depends on finding the correct position of the eyes.
 Most online sources recommend the usage of the Haar classifier shipped with OpenCV for this purpose.
 However, our tests showed that this method has a very low reliability—it rarely finds both eyes or finds features that often intersect.
 
-Faces often illuminated from on side, and histogram equalization amplifies this effect.
-This means that faces often extremely bright on one side, and very dark on the other.
+Faces are often illuminated from one side, and histogram equalization amplifies this effect.
+This means that faces are often extremely bright on one side, and very dark on the other.
 It might be a good idea to equalize the histogram of both sides independently, as suggested by the [Mastering OpenCV](https://github.com/MasteringOpenCV/code/blob/master/Chapter8_FaceRecognition/preprocessFace.cpp) book.
