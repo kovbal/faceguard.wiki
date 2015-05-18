@@ -27,6 +27,7 @@ Sometimes people tilt their head, so after a face is detected, the algorithm tri
 The angle is determined by locating the eyes on the face.
 The eye detection is ran on the upper half of the face—this speeds up the detection and removes a lot of false positives.
 The detection is done with the "haarcascade_eye.xml" Haar classifier.
+Since the objects detected by the classifier may intersect, the intersecting objects needs to be removed.<br>
 If the eyes are found and their angle is lower than 20° then the face is rotated.
 The 20° threshold exists because we assume cooperative users.
 Not the whole image is rotated, only the region that contains the face.
