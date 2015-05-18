@@ -8,6 +8,11 @@ Our goal was to identify people using a webcam based on a small set of training 
 The application is written in C++ using the [Qt framework](http://www.qt.io/download-open-source/) and the [OpenCV](http://opencv.org/downloads.html) library.
 It was tested under Windows 8.1 and Fedora 19.
 
+Basic assumptions
+-----------------
+
+During the develeopment of our application we assumed that the user is cooperative.
+
 How to compile
 ---------------
 
@@ -18,6 +23,9 @@ These values can be set in Qt Creator under the label _Additional arguments_ (_P
 Example values:
  - `OPENCV_PATH=../../opencv`
  - `OPENCV_VERSION=2411`
+
+Under Linux, the OpenCV library is often placed somewhere in the PATH, therefore the above parameters does not need to be set.
+However, if it is located elsewhere then the variables can be set accordingly.
 
 After compilation, the following files must be placed in the executable's directory:
 - `haarcascade_frontalface_default.xml`
@@ -32,4 +40,4 @@ The easiest way to run the _install_ step is to add a "custom build step" to Qt 
 License
 -------------
 
-Our application is licensed under the BSD license.
+The application is licensed under the BSD license.
