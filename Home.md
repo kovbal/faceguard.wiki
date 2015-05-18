@@ -37,6 +37,11 @@ After compilation, the following files must be placed in the executable's direct
 The generated Makefile's _install_ target copies all neccessary files to the executable's directory, including the aforementioned XMLs and the required Qt and OpenCV DLLs.
 The easiest way to run the _install_ step is to add a "custom build step" to Qt Creator (_Projects_ → _Build Steps_ → _Add Build Step_ → _"Make arguments":_ install).
 
+Deployment under Windows
+------------------------
+
+After the generated Makefile's _install_ target has ran, the only files missing are the DLLs for the C runtime as stated in the [Qt deployment guide](http://doc.qt.io/qt-5/windows-deployment.html).
+
 License
 -------------
 
