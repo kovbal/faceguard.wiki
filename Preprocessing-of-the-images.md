@@ -21,10 +21,12 @@ After that histogram equalization is performed.
 
 At that point face detection is performed with the following parameters: only the largest face is returned and the face must not be smaller than the ⅕ of the input image.
 Both of these parameters serve as an optimization since they reduce the work the Haar classifier needs to do.
+The used Haar classifier is the one that is bundled with OpenCV ("haarcascade_frontalface_default.xml").
 
 Sometimes people tilt their head, so after a face is detected, the algorithm tries to rotate the face.
 The angle is determined by locating the eyes on the face.
 The eye detection is ran on the upper half of the face—this speeds up the detection and removes a lot of false positives.
+The detection is done with the "haarcascade_eye.xml" Haar classifier.
 If the eyes are found and their angle is lower than 20° then the face is rotated.
 The 20° threshold exists because we assume cooperative users.
 Not the whole image is rotated, only the region that contains the face.
@@ -37,7 +39,7 @@ Since the detected faces rarely have the aspect ratio of 1:1, a border must be a
 
 The returned preprocessed image always contains the largest face on the input image scaled to 384x384.
 However, it is not guaranteed that it is rotated correctly.
-This information can be queried by a set of getter member functions (`AreEyesFound()`, `IsRotated()`).
+This information can be queried by a set of getter functions (`AreEyesFound()`, `IsRotated()`).
 Another way is to use the `GetAccuracy()` member function.
 It returns 1.0 if both eyes were found and their angle was lower than 20°.
 If the eye detection was not successful it returns a lower value.
