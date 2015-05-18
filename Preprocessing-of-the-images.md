@@ -1,8 +1,19 @@
+Outline
+-------
+
 The input of the used face recognition algorithm is a grayscale image which only contains the face.
 In order to produce conforming images, the input from the webcam must be preprocessed.<br>
 Carrying out these operations are the responsibility of the `FacePreprocessor` class.
 
-The method `Preprocess()` returns the cropped, preprocessed and scaled image.
+An instance of the `FacePreprocessor` class is intended to process only one image, so a new instance must be created for each video frame.
+Since the class uses multiple `CascadeClassifier`s it is best to create these instances using the `FacePreprocessorFactory` factory class.
+
+The preprocessing is inspired by the manual process described in the [Gender Classification with OpenCV](http://docs.opencv.org/modules/contrib/doc/facerec/tutorial/facerec_gender_classification.html) tutorial.
+
+Detailed description
+--------------------
+
+The method `FacePreprocessor::Preprocess()` returns the cropped, preprocessed and scaled image.
 It throws a `NoFaceFoundException` if no face was found.
 
 The method first converts the input image to grayscale if it is not already in that form.
@@ -19,5 +30,17 @@ A border must be added in case the rotated region contains pixels that are not p
 After the rotation, the processed image is scaled to 384x384 pixels.
 Since the detected faces rarely have the aspect ratio of 1:1, a border must be added before the image is scaled.
 
-An instance of the `FacePreprocessor` class is intended to process only one image, so a new instance must be created for each video frame.
-Since the class uses multiple `CascadeClassifier`s it is best to create these instances using the `FacePreprocessorFactory` factory class.
+Known issues   {#issues}
+------------
+
+The face detection algorithm is quite robust, it can even detect barely visible faces, although some false positives might occur.
+The exact position and size of the rectangle around the face, can differ significantly even between very similar images.
+This phenomenon may cause problems during the face recognition phase—some algorithms tolerate this better than others.
+
+The face rotation described earlier depends on finding the correct position of the eyes.
+Most online sources recommend the usage of the Haar classifier shipped with OpenCV for this purpose.
+However, our tests showed that this method has a very low reliability—it rarely finds both eyes or finds features that often intersect.
+
+Faces often illuminated from on side, and histogram equalization amplifies this effect.
+This means that faces often extremely bright on one side, and very dark on the other.
+It might be a good idea to equalize the histogram of both sides independently, as suggested by the [Mastering OpenCV](https://github.com/MasteringOpenCV/code/blob/master/Chapter8_FaceRecognition/preprocessFace.cpp) book.
