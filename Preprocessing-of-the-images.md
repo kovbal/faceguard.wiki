@@ -30,7 +30,7 @@ A border must be added in case the rotated region contains pixels that are not p
 After the rotation, the processed image is scaled to 384x384 pixels.
 Since the detected faces rarely have the aspect ratio of 1:1, a border must be added before the image is scaled.
 
-Known issues   {#issues}
+Known issues
 ------------
 
 The face detection algorithm is quite robust, it can even detect barely visible faces, although some false positives might occur.
