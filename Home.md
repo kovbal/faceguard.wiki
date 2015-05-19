@@ -8,6 +8,10 @@ Our goal was to identify people using a webcam based on a small set of training 
 The application is written in C++ using the [Qt framework](http://www.qt.io/download-open-source/) and the [OpenCV](http://opencv.org/downloads.html) library.
 It was tested under Windows 8.1 and Fedora 19.
 
+__The purpose of this wiki is to document our application in order to easen further development.__
+We intend to provide a high-level overview the software for developers.
+It only serves as an introduction, and does not describe every little detail of the application—that knowledge is only obtainable by _reading the source code_.
+
 Basic assumptions
 -----------------
 
@@ -40,7 +44,7 @@ The easiest way to run the _install_ step is to add a "custom build step" to Qt 
 Deployment under Windows
 ------------------------
 
-After the generated Makefile's _install_ target has ran, the only files missing are the DLLs for the C runtime as stated in the [Qt deployment guide](http://doc.qt.io/qt-5/windows-deployment.html).
+After the generated Makefile's _install_ target has ran, the only files missing are the DLLs for the C++ runtime as stated in the [Qt deployment guide](http://doc.qt.io/qt-5/windows-deployment.html).
 In order to deploy the application on Windows one must copy these files to the target machine.
 
 License
