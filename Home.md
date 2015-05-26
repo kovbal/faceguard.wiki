@@ -9,13 +9,15 @@ The application is written in C++ using the [Qt framework](http://www.qt.io/down
 It was tested under Windows 8.1 and Fedora 19.
 
 __The purpose of this wiki is to document our application in order to easen further development.__
-We intend to provide a high-level overview the software for developers.
-It only serves as an introduction, and does not describe every little detail of the application—that knowledge is only obtainable by _reading the source code_.
+We intend to provide a high-level overview of the software _for developers_.
+It only serves as an introduction, and does not describe every detail of the application—that knowledge is only obtainable by _reading the source code_.
 
 Basic assumptions
 -----------------
 
 During the develeopment of our application we assumed that the user is cooperative.
+
+As stated earlier, our goal was to _identify_ people, i.e. decide which person from a database sits in front of the computer.
 
 How to compile
 ---------------
