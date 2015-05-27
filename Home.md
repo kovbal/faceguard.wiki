@@ -6,7 +6,7 @@ This wiki contains the documentation for our coursework of the biometric identif
 Our goal was to identify people using a webcam based on a small set of training picture.
 
 The application is written in C++ using the [Qt framework](http://www.qt.io/download-open-source/) and the [OpenCV](http://opencv.org/downloads.html) library.
-It was tested under Windows 8.1 and Fedora 19.
+It was tested under Windows 7, Windows 8.1 and Fedora 19.
 
 __The purpose of this wiki is to document our application in order to easen further development.__
 We intend to provide a high-level overview of the software _for developers_.
