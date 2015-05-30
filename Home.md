@@ -10,8 +10,10 @@ It was tested under Windows 7, Windows 8.1 and Fedora 19.
 
 __The purpose of this wiki is to document our application in order to easen further development.__
 We intend to provide a high-level overview of the software _for developers_.
+Basic knowledge of C++ programming, OpenCV, and Qt is assumed.
 It only serves as an introduction, and does not describe every detail of the application—that knowledge is only obtainable by _reading the source code_.
-
+It is probably advisable to start the reading with the [GUI page](https://github.com/kovbal/faceguard/wiki/Graphical-User-Interface).
+ 
 Basic assumptions
 -----------------
 
