@@ -37,8 +37,6 @@ On the _DatabaseCreator_ window, the user can choose a folder by clicking on the
 
 Clicking on the _Create_ button the application will find all of the files from the selected directory, which can be described with the regular expression: _\w+_\w+_\d+.jpg_, so the file names contain the first and last name and a number of the person. After loading the images the software will train the selected face recognizer and save the created database.
 
-In this status the progressbar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user.
-
 Loading database from file
 ==========================
 
@@ -53,3 +51,9 @@ Identification
 
 FaceRecognizerSelectorWidget
 ============================
+
+Known issues and improvements
+=============================
+
+* In the DatabaseCreator widget the progressbar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user during the process of the training.
+* The _DatabaseName_.nlabels file should contain the settings of the face recognizer which were used during the training of the database. This information could be used during the database loading process.
