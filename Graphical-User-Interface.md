@@ -16,8 +16,20 @@ A MainWindow class object is instantiated in the _main.cpp_, so if the user star
 
 The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing step on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)). If the preprocessing was succesful then the processed image is shown on the window by setting the pixmap attribute of a _QLabel_.
 
-DatabaseCreator
-===============
+Also on the _MainWindow_ layout there are some buttons and a _File_ menu. With the help of these GUI elements the user can create and load databases, and can identify the currently captured face. Also on the layout there is a button named _Freeze image_ which stops the capturing of the images of the camera, so all of the instructions are performed on this image.
+
+Database creation
+=================
+
+There is support for creating database from previously captured images saved as jpg files, or from the image of the camera. In both case first a face recognizer has to be applied. This can be achieved via _File -> Select face recognizer_ which pops up a _FaceRecognizerSelectorWidget_ window.
+
+From camera
+-----------
+
+
+
+From image files
+---------------
 
 FaceRecognizerSelectorWidget
 ============================
