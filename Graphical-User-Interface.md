@@ -1,4 +1,9 @@
-For user interactions it is necessary to have a graphical user interface. The GUI were made with the _Qt Creator_ application with the _Design_ sub component, and compiled to C++ code during the build process.
+This page describes the C++ components of the GUI and the important use cases.
+
+Outline
+=======
+
+For user interactions it is helpful to have a graphical user interface. The GUI were made with the _Qt Creator_ application with the _Design_ sub component, and compiled to C++ code during the build process.
 
 In the software there are three windows which will pop up in different situations.
 
