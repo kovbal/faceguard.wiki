@@ -1,6 +1,6 @@
 FaceGuard saves its database as two files:
 - _DatabaseName_.facedb
-- _DatabaseName_.nlabels
+- _DatabaseName_.facedb.nlabels
 
 The `.facedb` file contains the actual face recognizer as serialized by OpenCV. It contains the information acquired during the training, which means the original input files are not needed. However this format lacks any other parameters, like number of components, etc. Unfortunately, OpenCV is not capable to use strings as labels for faces, so another file is required.
 
