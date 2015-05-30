@@ -54,6 +54,8 @@ The user can identify a person by using an image file or the image of the camera
 FaceRecognizerSelectorWidget
 ============================
 
+By clicking on the _File -> Select face recognizer_ menu item the _FaceRecognizerSelectorWidget_ window will pop up. This class is similar like the _DatabaseCreator_, it is instantiated in the _MainWindow_ and also uses _.h_, _.cpp_ and _.ui_ files.
+
 Known issues and improvements
 =============================
 
