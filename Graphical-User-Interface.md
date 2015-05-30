@@ -1,4 +1,4 @@
-For user interactions it is necessary to have a graphical user interface. The GUI were made with the _Qt Creator_ application with the _Design_ sub component, and compiled to C++ code during the _qmake_ process.
+For user interactions it is necessary to have a graphical user interface. The GUI were made with the _Qt Creator_ application with the _Design_ sub component, and compiled to C++ code during the build process.
 
 In the software there are three windows which will pop up in different situations.
 
@@ -7,7 +7,7 @@ Qt *.ui files
 
 The GUI components for the application can be described in an *.ui file. The syntax of this file is XML. Ui files should not be edited with a text editor, instead with _Qt Creator_ or _Qt Design_. The latter can be found both as a standalone application or in the _Qt Creator -> Design_ tab.
 
-During the process of the _qmake_ all of the *.ui files are compiled to C++ code, which can be reached via a header file. The name of the header file is the same as the *.ui file, but with a _ui__ prefix and _.h_ extension.
+During the build process all of the *.ui files are compiled to C++ code, which can be reached via a header file. The name of the header file is the same as the *.ui file, but with a _ui__ prefix and _.h_ extension.
 
 MainWindow
 ==========
