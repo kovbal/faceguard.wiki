@@ -14,7 +14,7 @@ MainWindow
 
 A _MainWindow_ class object is instantiated in the _main.cpp_, so if the user starts the application it immediately shows this window. In the constructor of the class it builds up the GUI elements via the generated C++ code.
 
-The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing step on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)). If the preprocessing was succesful then the processed image is shown on the window by setting the pixmap attribute of a _QLabel_.
+The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing step on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)). If the preprocessing was successful then the processed image is shown on the window by setting the pixmap attribute of a _QLabel_.
 
 Also on the _MainWindow_ layout there are some buttons and a _File_ menu. With the help of these GUI elements the user can create and load databases, and can identify the currently captured face. Also on the layout there is a button named _Freeze image_, which stops the capturing of the images of the camera, so all of the instructions are performed on this image.
 
@@ -40,7 +40,7 @@ Clicking on the _Create_ button the application will find all of the files from 
 Loading database from file
 ==========================
 
-To load a previously saved database the correct face recognizer (the same method with the same settings wich were used during the training method) have to be selected.
+To load a previously saved database the correct face recognizer (the same method with the same settings which were used during the training method) have to be selected.
 
 Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format). If both files exist then the application trains the currently selected face recognizer and load the names and IDs.
 
@@ -49,7 +49,7 @@ Identification
 
 For identification a database have to be created or loaded. This assumes that a facerecognizer is selected as well.
 
-The user can identify a person by using an image file or the image of the camera. The former can be achieved by clicking on the _Identify from image_ and the latter by clicking on the _Identify from camera_ button. For the first one a browser window will pop up, and the user can select an existing jpg file. For the second one the software uses the last captured image of the camera. In both cases the best match found is written under the image of the camera. Along the name also the confidency is printed. The latter is a number which describes how sure the software is about the choosen person. If the number is small then it is sure about its choosen person.
+The user can identify a person by using an image file or the image of the camera. The former can be achieved by clicking on the _Identify from image_ and the latter by clicking on the _Identify from camera_ button. For the first one a browser window will pop up, and the user can select an existing jpg file. For the second one the software uses the last captured image of the camera. In both cases the best match found is written under the image of the camera. Along the name also the confidence level is printed. The latter is a number which describes how sure the software is about the chosen person. If the number is small then it is sure about its chosen person.
 
 FaceRecognizerSelectorWidget
 ============================
@@ -65,5 +65,5 @@ On this widget the OpenCV face recognizer can be selected then applied. Selectin
 Known issues and improvements
 =============================
 
-* In the DatabaseCreator widget the progressbar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user during the process of the training.
+* In the DatabaseCreator widget the progress bar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user during the process of the training.
 * The _DatabaseName_.nlabels file should contain the settings of the face recognizer which were used during the training of the database. This information could be used during the database loading process.
