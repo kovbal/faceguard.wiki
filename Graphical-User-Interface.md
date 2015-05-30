@@ -12,7 +12,7 @@ During the process of the _qmake_ all of the *.ui files are compiled to C++ code
 MainWindow
 ==========
 
-A MainWindow class object is instantiated in the _main.cpp_, so if the user starts the application it immediately shows this window. In the constructor of the class it builds up the GUI elements via the generated C++ code.
+A _MainWindow_ class object is instantiated in the _main.cpp_, so if the user starts the application it immediately shows this window. In the constructor of the class it builds up the GUI elements via the generated C++ code.
 
 The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing step on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)). If the preprocessing was succesful then the processed image is shown on the window by setting the pixmap attribute of a _QLabel_.
 
@@ -26,10 +26,19 @@ There is support for creating database from previously captured images saved as 
 From camera
 -----------
 
-Clicking on the _Add to database plan_ button, the image is stored in the database with the given name, which can set with a _QLineEdit_ component next to the previously mentioned button. There is no constraint given according to the number of images added to a name. After the user added all of the required names and images to the database plan, clicking on the _Create database_ button a file selector window will pop up, where the user can choose the name and the location of the files, which will created.
+Clicking on the _Add to database plan_ button, the image is stored in the database with the given name, which can set with a _QLineEdit_ component next to the previously mentioned button. There is no constraint given according to the number of images added to a name. After the user added all of the required names and images to the database plan, clicking on the _Create database_ button a file selector window will pop up, where the user can choose the name and the location of the files, which will created. Any existing files with the same names will be overwritten.
 
 From image files
----------------
+----------------
+
+Clicking on the _File -> Create database_ button an other window (_DatabaseCreator_) will pop up. This window was implemented similarly as the _MainWindow_, so it consists of a databasecreator.h, databasecreator.cpp and a databasecreator.ui file. An object from the class is instantiated in the _MainWindow_ class, but is hidden until the user activates the previously mentioned _File -> Create database_ menu item.
+
+On the _DatabaseCreator_ window, the user can choose a folder by clicking on the _Browse_ button in the row of the _Database directory:_ label. The user can manually type the location of the directory, but it is more convenient to use the former solution. The location of the directory can be given both by relative or absolute path. The saved file name and location can be given similarly with the _Browse_ button next to the _Save file:_ label.
+
+Clicking on the _Create_ button the application will train the selected face recognizer and save the created database.
+
+Loading database from file
+==========================
 
 FaceRecognizerSelectorWidget
 ============================
