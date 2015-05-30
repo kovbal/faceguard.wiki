@@ -56,7 +56,7 @@ FaceRecognizerSelectorWidget
 
 By clicking on the _File -> Select face recognizer_ menu item a _FaceRecognizerSelectorWidget_ window will pop up. This class is similar like the _DatabaseCreator_, it is instantiated in the _MainWindow_ and also uses _.h_, _.cpp_ and _.ui_ files.
 
-On this widget the OpenCV face recognizer can be selected.
+On this widget the OpenCV face recognizer can be selected then applied. Selecting a face recognizer changes the layout of the widget through a _QStackedWidget_. This is necessary, because the different face recognizers has different parameters which have to be set. During the running of the software only one face recognizer is applied, which is stored in the _FaceRecognizerContainer_ singleton class.
 
 * [Eigen Face Recognizer](http://docs.opencv.org/modules/contrib/doc/facerec/facerec_api.html#createeigenfacerecognizer)
 * [Fisher Face Recognizer](http://docs.opencv.org/modules/contrib/doc/facerec/facerec_api.html#createfisherfacerecognizer)
