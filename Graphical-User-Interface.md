@@ -35,10 +35,21 @@ Clicking on the _File -> Create database_ button an other window (_DatabaseCreat
 
 On the _DatabaseCreator_ window, the user can choose a folder by clicking on the _Browse_ button in the row of the _Database directory:_ label. The user can manually type the location of the directory, but it is more convenient to use the former solution. The location of the directory can be given both by relative or absolute path. The saved file name and location can be given similarly with the _Browse_ button next to the _Save file:_ label.
 
-Clicking on the _Create_ button the application will train the selected face recognizer and save the created database.
+Clicking on the _Create_ button the application will find all of the files from the selected directory, which can be described with the regular expression: _\w+_\w+_\d+.jpg_, so the file names contain the first and last name and a number of the person. After loading the images the software will train the selected face recognizer and save the created database.
+
+In this status the progressbar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user.
 
 Loading database from file
 ==========================
+
+To load a previously saved database the correct face recognizer (the same method with the same settings wich were used during the training method) have to be selected.
+
+Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format).
+
+Identification
+==============
+
+
 
 FaceRecognizerSelectorWidget
 ============================
