@@ -12,9 +12,9 @@ During the process of the _qmake_ all of the *.ui files are compiled to C++ code
 MainWindow
 ==========
 
-A MainWindow class object is instantiated in the _main.cpp_, so if the user starts the application it immediately shows this window.
+A MainWindow class object is instantiated in the _main.cpp_, so if the user starts the application it immediately shows this window. In the constructor of the class it builds up the GUI elements via the generated C++ code.
 
-In the constructor of the class it builds up the GUI elements via the generated C++ code. The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)).
+The _MainWindow_ class is responsible for handling the attached camera. In every second the _MainWindow::UpdateCameraImage()_ method is called 33 times. This procedure captures the image of the camera, and then executes the preprocessing step on it ([Preprocessing of the images](https://github.com/kovbal/faceguard/wiki/Preprocessing-of-the-images)). If the preprocessing was succesful then the processed image is shown on the window by setting the pixmap attribute of a _QLabel_.
 
 DatabaseCreator
 ===============
