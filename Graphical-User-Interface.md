@@ -42,12 +42,14 @@ Loading database from file
 
 To load a previously saved database the correct face recognizer (the same method with the same settings wich were used during the training method) have to be selected.
 
-Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format). If both files exist then the application trains the currently selected face recognizer.
+Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format). If both files exist then the application trains the currently selected face recognizer and load the names and IDs.
 
 Identification
 ==============
 
+For identification a database have to be created or loaded. This assumes that a facerecognizer is selected as well.
 
+The user can identify a person by using an image file or the image of the camera. The former can be achieved by clicking on the _Identify from image_ and the latter by clicking on the _Identify from camera_ button. For the first one a browser window will pop up, and the user can select an existing jpg file. For the second one the software uses the last captured image of the camera. In both cases the best match found is written under the image of the camera. Along the name also the confidency is printed. The latter is a number which describes how sure the software is about the choosen person. If the number is small then it is sure about its choosen person.
 
 FaceRecognizerSelectorWidget
 ============================
