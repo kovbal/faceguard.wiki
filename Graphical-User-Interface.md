@@ -35,7 +35,7 @@ Clicking on the _File -> Create database_ button an other window (_DatabaseCreat
 
 On the _DatabaseCreator_ window, the user can choose a folder by clicking on the _Browse_ button in the row of the _Database directory:_ label. The user can manually type the location of the directory, but it is more convenient to use the former solution. The location of the directory can be given by relative or absolute path. The saved file name and location can be given similarly with the _Browse_ button next to the _Save file:_ label.
 
-Clicking on the _Create_ button the application will find all of the files from the selected directory, which can be described with the regular expression: _\w+_\w+_\d+.jpg_, so the file names contain the first and last name and a number of the person. After loading the images the software will train the selected face recognizer and save the created database.
+Clicking on the _Create_ button the application will find all of the files from the selected directory, which are in the format _firstname-lastname-number.jpg_. This format can be described with the [Qt regular expression](http://doc.qt.io/qt-4.8/qregexp.html): _\w+_\w+_\d+.jpg_, so the file names contain the first and last name and a number of the person. After loading the images the software will train the selected face recognizer and save the created database.
 
 Loading database from file
 ==========================
