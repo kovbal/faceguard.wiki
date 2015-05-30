@@ -42,7 +42,7 @@ Loading database from file
 
 To load a previously saved database the correct face recognizer (the same method with the same settings which were used during the training method) have to be selected.
 
-Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format). If both files exist then the application trains the currently selected face recognizer and load the names and IDs.
+Clicking on the _File -> Load database_ menu item a file selector window will pop up. With this the _DatabaseName_.facedb file have to be selected. The software supposes that a _DatabaseName_.facedb.nlabels file is also exist according to [File format](https://github.com/kovbal/faceguard/wiki/File-format). If both files exist then the application trains the currently selected face recognizer and load the names and IDs.
 
 Identification
 ==============
@@ -66,4 +66,4 @@ Known issues and improvements
 =============================
 
 * In the DatabaseCreator widget the progress bar next to the _Feedback_ label is not used. It could be an improvement to add some feedback to the user during the process of the training.
-* The _DatabaseName_.nlabels file should contain the settings of the face recognizer which were used during the training of the database. This information could be used during the database loading process.
+* The _DatabaseName_.facedb.nlabels file should contain the settings of the face recognizer which were used during the training of the database. This information could be used during the database loading process.
